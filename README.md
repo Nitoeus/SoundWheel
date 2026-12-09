@@ -1,14 +1,23 @@
-# 🎡 SoundWheel
+<p align="center">
+  <img src="src/SoundWheel/Assets/logo.png" width="96" height="96" alt="SoundWheel" />
+</p>
 
-Windows için hafif ve hızlı ses paneli (soundboard). Sesleri kısayolla veya oyun içi çarkla anında çal; istersen doğrudan mikrofonuna gönder (Discord, oyunlar vb.).
+<h1 align="center">SoundWheel</h1>
 
-[![Release](https://img.shields.io/github/v/release/Nitoeus/SoundWheel?style=flat-square&color=22C55E)](https://github.com/Nitoeus/SoundWheel/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D6?style=flat-square)](#indirme)
-[![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?style=flat-square)](#derleme)
+<p align="center">
+  Windows için hafif ve hızlı ses paneli (soundboard).<br/>
+  Sesleri kısayolla veya oyun içi çarkla anında çal; istersen doğrudan mikrofonuna gönder.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Nitoeus/SoundWheel/releases/latest"><img src="https://img.shields.io/github/v/release/Nitoeus/SoundWheel?style=flat-square&color=22C55E" alt="Release" /></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D6?style=flat-square" alt="Platform" />
+  <img src="https://img.shields.io/badge/.NET-8.0-512BD4?style=flat-square" alt=".NET 8" />
+</p>
 
 ---
 
-## 📥 İndirme
+## İndirme
 
 [Releases](https://github.com/Nitoeus/SoundWheel/releases/latest) sayfasından iki sürümden birini indir:
 
@@ -19,7 +28,7 @@ Windows için hafif ve hızlı ses paneli (soundboard). Sesleri kısayolla veya 
 
 ---
 
-## ✨ Özellikler
+## Özellikler
 
 - **Hızlı Çark & Kısayollar** — `Alt + Q` ile oyun içi çarkı aç, seç ve çal; her sese özel kısayol ata.
 - **Mikrofona Karıştırma (APO)** — Normal mikrofonun seçili kalırken sesleri Discord ve oyunlara ilet.
@@ -32,7 +41,7 @@ Windows için hafif ve hızlı ses paneli (soundboard). Sesleri kısayolla veya 
 
 ---
 
-## ⌨️ Varsayılan Kısayollar
+## Varsayılan Kısayollar
 
 | Kısayol | İşlev |
 | --- | --- |
@@ -45,7 +54,7 @@ Windows için hafif ve hızlı ses paneli (soundboard). Sesleri kısayolla veya 
 
 ---
 
-## 🛠️ Derleme
+## Derleme
 
 ```powershell
 # 1. Mikrofon modülü (Visual Studio C++ araçları gerekir)

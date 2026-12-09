@@ -28,7 +28,7 @@ jobs:
         run: powershell -ExecutionPolicy Bypass -File native/build.ps1 -RunTests
 
       - name: Restore & test .NET solution
-        run: dotnet test SoundWheel.slnx --configuration Release --verbosity normal
+        run: dotnet test tests/SoundWheel.Tests/SoundWheel.Tests.csproj --configuration Release --verbosity normal
 
       - name: Build Portable & Setup release packages
         if: startsWith(github.ref, 'refs/tags/v')

@@ -5,7 +5,7 @@
 <h1 align="center">SoundWheel</h1>
 
 <p align="center">
-  Windows için hafif ve hızlı ses paneli (soundboard).<br/>
+  Windows için hafif ve hızlı ses paneli.<br/>
   Sesleri kısayolla veya oyun içi çarkla anında çal; istersen doğrudan mikrofonuna gönder.
 </p>
 

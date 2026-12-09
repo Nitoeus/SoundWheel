@@ -317,7 +317,20 @@ public sealed class FeatureTests
         Assert.NotNull(cached);
 
         board.PlayHeld(sound);
-        Assert.True(board.Player.IsPlaying(sound.Id));
+
+        // Headless CI VMs (e.g. GitHub windows-latest) have no active audio output devices.
+        var hasAudioOutput = false;
+        try
+        {
+            using var enumerator = new NAudio.CoreAudioApi.MMDeviceEnumerator();
+            hasAudioOutput = enumerator.EnumerateAudioEndPoints(
+                NAudio.CoreAudioApi.DataFlow.Render,
+                NAudio.CoreAudioApi.DeviceState.Active).Count > 0;
+        }
+        catch { /* ignore on headless hosts */ }
+
+        if (hasAudioOutput)
+            Assert.True(board.Player.IsPlaying(sound.Id));
 
         board.StopHeld(sound);
         Assert.False(board.Player.IsPlaying(sound.Id));

@@ -1,0 +1,23 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Light palette. Swapped at runtime by ThemeManager; every key must exist in both palettes. -->
+    <Color x:Key="WindowColor">#F6F6F9</Color>
+    <SolidColorBrush x:Key="WindowBrush" Color="#F6F6F9" />
+    <SolidColorBrush x:Key="SidebarBrush" Color="#EEEEF3" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Surface2Brush" Color="#F0F0F5" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#E9E9F0" />
+    <SolidColorBrush x:Key="PressedBrush" Color="#DEDEE7" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#E1E1E9" />
+    <SolidColorBrush x:Key="StrongBorderBrush" Color="#CBCBD6" />
+    <SolidColorBrush x:Key="TextBrush" Color="#16161D" />
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#4E4E60" />
+    <SolidColorBrush x:Key="SubtleTextBrush" Color="#858598" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#DC2626" />
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="#1FDC2626" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#B45309" />
+    <SolidColorBrush x:Key="ScrimBrush" Color="#59101018" />
+    <SolidColorBrush x:Key="OverlayBrush" Color="#E6F6F6F9" />
+    <SolidColorBrush x:Key="ThumbBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="ThumbStrokeBrush" Color="#B9B9C6" />
+</ResourceDictionary>

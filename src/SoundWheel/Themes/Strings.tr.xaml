@@ -1,0 +1,194 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Sidebar & Main -->
+    <sys:String x:Key="S_AppSubtitle">ses paneli</sys:String>
+    <sys:String x:Key="S_ListsCaption">LİSTELER</sys:String>
+    <sys:String x:Key="S_NewList">Yeni liste</sys:String>
+    <sys:String x:Key="S_ImportPackTip">Paket içe aktar (.swpack)</sys:String>
+    <sys:String x:Key="S_ShortcutsCardTitle">Kısayollar</sys:String>
+    <sys:String x:Key="S_Wheel">Çark</sys:String>
+    <sys:String x:Key="S_Stop">Durdur</sys:String>
+    <sys:String x:Key="S_Clip">Klip</sys:String>
+    <sys:String x:Key="S_WheelCardHint">Teker: sayfa / liste · Sağ tık: iptal</sys:String>
+    <sys:String x:Key="S_Settings">Ayarlar</sys:String>
+    <sys:String x:Key="S_SearchPlaceholder">Ara  (Ctrl + F)</sys:String>
+    <sys:String x:Key="S_Folder">Klasör</sys:String>
+    <sys:String x:Key="S_AddSound">Ses ekle</sys:String>
+    <sys:String x:Key="S_ColName">AD</sys:String>
+    <sys:String x:Key="S_ColDuration">SÜRE</sys:String>
+    <sys:String x:Key="S_ColHotkey">KISAYOL</sys:String>
+    <sys:String x:Key="S_ColVolSpeed">SES / HIZ</sys:String>
+    <sys:String x:Key="S_EmptyListTitle">Bu liste boş</sys:String>
+    <sys:String x:Key="S_EmptyListHint">Ses dosyalarını buraya sürükleyip bırak ya da ekle.&#x0a;wav · mp3 · ogg · flac · m4a · wma</sys:String>
+    <sys:String x:Key="S_AddFolder">Klasör ekle</sys:String>
+    <sys:String x:Key="S_NoSearchResults">Aramayla eşleşen ses yok</sys:String>
+    <sys:String x:Key="S_DropHint">Bırak, listeye eklensin</sys:String>
+    <sys:String x:Key="S_MissingRowHint">Dosya bulunamadı — sağ tık → Dosyayı yeniden bul</sys:String>
+    <sys:String x:Key="S_HoldBadge">Basılı tut</sys:String>
+
+    <!-- Playing bar -->
+    <sys:String x:Key="S_NothingPlaying">Hiçbir şey çalmıyor</sys:String>
+    <sys:String x:Key="S_IdleHint">Çift tıkla, kısayola bas ya da çarkı kullan</sys:String>
+    <sys:String x:Key="S_PlayingHeadphones">Çalıyor · kulaklıkta</sys:String>
+    <sys:String x:Key="S_PlayingBoth">Çalıyor · kulaklık + mikrofon</sys:String>
+    <sys:String x:Key="S_Overlap">Üst üste çal</sys:String>
+    <sys:String x:Key="S_Microphone">Mikrofon</sys:String>
+
+    <!-- Context Menus & Popups -->
+    <sys:String x:Key="S_Remove">Kaldır</sys:String>
+    <sys:String x:Key="S_EmojiSearchPlaceholder">Emoji ara (kedi, ateş, kahkaha…) veya yapıştır</sys:String>
+    <sys:String x:Key="S_SpeedTitle">Hız / Ton</sys:String>
+    <sys:String x:Key="S_ResetSpeed">Sıfırla (1x)</sys:String>
+    <sys:String x:Key="S_Rename">Yeniden adlandır</sys:String>
+    <sys:String x:Key="S_PickEmoji">Emoji seç…</sys:String>
+    <sys:String x:Key="S_ShowOnWheel">Çarkta göster</sys:String>
+    <sys:String x:Key="S_AutoFillEmojis">Emojileri otomatik doldur</sys:String>
+    <sys:String x:Key="S_NormalizeBoard">Ses seviyelerini eşitle</sys:String>
+    <sys:String x:Key="S_ExportPack">Paketi dışa aktar (.swpack)…</sys:String>
+    <sys:String x:Key="S_ImportPack">Paket içe aktar (.swpack)…</sys:String>
+    <sys:String x:Key="S_MoveUp">Yukarı taşı</sys:String>
+    <sys:String x:Key="S_MoveDown">Aşağı taşı</sys:String>
+    <sys:String x:Key="S_RelinkFolder">Eksik sesleri klasörde bul…</sys:String>
+    <sys:String x:Key="S_RemoveMissing">Bulunamayan sesleri kaldır</sys:String>
+    <sys:String x:Key="S_DeleteList">Listeyi sil</sys:String>
+    <sys:String x:Key="S_LoopPlay">Döngüde çal</sys:String>
+    <sys:String x:Key="S_HoldToPlay">Basılı tutunca çal</sys:String>
+    <sys:String x:Key="S_Trim">Kes…</sys:String>
+    <sys:String x:Key="S_NormalizeSound">Seviyeyi eşitle</sys:String>
+    <sys:String x:Key="S_AddVariants">Rastgele varyasyon ekle…</sys:String>
+    <sys:String x:Key="S_ClearVariants">Varyasyonları kaldır</sys:String>
+    <sys:String x:Key="S_RelinkSound">Dosyayı yeniden bul…</sys:String>
+    <sys:String x:Key="S_ShowInFolder">Klasörde göster</sys:String>
+    <sys:String x:Key="S_ClearHotkey">Kısayolu kaldır</sys:String>
+    <sys:String x:Key="S_RemoveFromList">Listeden kaldır</sys:String>
+
+    <!-- Settings Navigation & Headers -->
+    <sys:String x:Key="S_SettingsSubtitle">SoundWheel tercihleri</sys:String>
+    <sys:String x:Key="S_OpenDataFolder">Veri klasörünü aç</sys:String>
+    <sys:String x:Key="S_NavSound">Ses</sys:String>
+    <sys:String x:Key="S_NavMic">Mikrofon</sys:String>
+    <sys:String x:Key="S_NavClips">Anlık Klip</sys:String>
+    <sys:String x:Key="S_NavPtt">Bas-Konuş</sys:String>
+    <sys:String x:Key="S_NavWheel">Çark ve Kısayollar</sys:String>
+    <sys:String x:Key="S_NavOsd">Bildirimler</sys:String>
+    <sys:String x:Key="S_NavApp">Uygulama</sys:String>
+
+    <sys:String x:Key="S_HdrSoundSub">Çıkış cihazı ve çalma davranışı</sys:String>
+    <sys:String x:Key="S_HdrMicSub">Mikrofon aktarımı, gürültü temizleme ve ses modülü</sys:String>
+    <sys:String x:Key="S_HdrClipsSub">Masaüstü, oyun ve Discord seslerinden son saniyeleri yakala</sys:String>
+    <sys:String x:Key="S_HdrPttTitle">Otomatik Bas-Konuş</sys:String>
+    <sys:String x:Key="S_HdrPttSub">Mikrofona ses giderken Bas-Konuş tuşunu otomatik basılı tutar</sys:String>
+    <sys:String x:Key="S_HdrWheelSub">Genel kısayol tuşları ve çark görünümü</sys:String>
+    <sys:String x:Key="S_HdrOsdTitle">Oyun İçi Bildirim</sys:String>
+    <sys:String x:Key="S_HdrOsdSub">Sağ alt köşede görünen şeffaf, tıklanmayan mini bildirim</sys:String>
+    <sys:String x:Key="S_HdrAppSub">Dil, tema, genel davranış ve sürüm bilgileri</sys:String>
+
+    <!-- Settings: Sound -->
+    <sys:String x:Key="S_CapOutputPlay">ÇIKIŞ VE ÇALMA</sys:String>
+    <sys:String x:Key="S_OutputDevice">Çıkış cihazı</sys:String>
+    <sys:String x:Key="S_OutputDeviceHint">Sesleri duyacağın kulaklık veya hoparlör.</sys:String>
+    <sys:String x:Key="S_OverlapTitle">Sesler üst üste çalsın</sys:String>
+    <sys:String x:Key="S_OverlapHint">Kapalıyken yeni bir ses başlattığında çalan önceki ses durdurulur.</sys:String>
+
+    <!-- Settings: Clips -->
+    <sys:String x:Key="S_CapRecording">KAYIT</sys:String>
+    <sys:String x:Key="S_ClipEnableTitle">Anlık klip kaydını aç</sys:String>
+    <sys:String x:Key="S_ClipEnableHint">Son saniyeleri bellekte tutar (~2 MB RAM) ve kısayola basınca “Klipler” listesine kaydeder.</sys:String>
+    <sys:String x:Key="S_ClipHotkeyTitle">Klip kaydet kısayolu</sys:String>
+    <sys:String x:Key="S_ClipHotkeyHint">Bastığında bellekteki son saniyeleri kaydeder.</sys:String>
+    <sys:String x:Key="S_ClipDuration">Kayıt süresi</sys:String>
+    <sys:String x:Key="S_ClipAutoTrimTitle">Sessizliği otomatik kırp</sys:String>
+    <sys:String x:Key="S_ClipAutoTrimHint">Kaydedilen kliplerin başındaki ve sonundaki boş sessizlikleri temizler.</sys:String>
+    <sys:String x:Key="S_CapStorage">DEPOLAMA</sys:String>
+    <sys:String x:Key="S_SavedClips">Kayıtlı klipler</sys:String>
+    <sys:String x:Key="S_OpenFolder">Klasörü aç</sys:String>
+    <sys:String x:Key="S_CleanupUnused">Kullanılmayanları temizle</sys:String>
+
+    <!-- Settings: Mic -->
+    <sys:String x:Key="S_CapTransfer">AKTARIM</sys:String>
+    <sys:String x:Key="S_SendToMicTitle">Sesler mikrofona da gitsin</sys:String>
+    <sys:String x:Key="S_SendToMicHint">Discord, oyun ve kayıtlarda karşı taraf da duyar.</sys:String>
+    <sys:String x:Key="S_MicVolumeTitle">Mikrofondaki ses seviyesi</sys:String>
+    <sys:String x:Key="S_MuteMicTitle">Ses çalarken kendi mikrofonumu sustur</sys:String>
+    <sys:String x:Key="S_MuteMicHint">Efekt çalarken kendi sesin kesilir; yalnızca efekt karşıya gider.</sys:String>
+    <sys:String x:Key="S_CapAdvanced">GELİŞMİŞ</sys:String>
+    <sys:String x:Key="S_NoiseTitle">Gürültü engelleme (RNNoise)</sys:String>
+    <sys:String x:Key="S_NoiseEnableTitle">Arka plan gürültüsünü temizle</sys:String>
+    <sys:String x:Key="S_NoiseEnableHint">Fan ve klavye sesini temizler; çalınan efektler filtrelenmez. Discord'da Gürültü Engelleme'yi “Yok” yap.</sys:String>
+    <sys:String x:Key="S_NoiseStrength">Temizleme gücü</sys:String>
+    <sys:String x:Key="S_VoiceGateTitle">Konuşmadığımda mikrofonu kıs</sys:String>
+    <sys:String x:Key="S_VoiceGateHint">Sustuğunda klavye ve fare tıklamalarını engeller.</sys:String>
+    <sys:String x:Key="S_GateThreshold">Kısma eşiği</sys:String>
+    <sys:String x:Key="S_MicModuleTitle">Mikrofon modülü ve kurulum</sys:String>
+    <sys:String x:Key="S_MicModuleSub">Windows ses eklentisi cihaz seçimi ve Discord ipucu.</sys:String>
+    <sys:String x:Key="S_MicModuleDesc">Sesleri mikrofonuna karıştıran Windows ses eklentisi. Bir kez kurulur, SoundWheel Studio ile ortaktır.</sys:String>
+    <sys:String x:Key="S_Install">Kur</sys:String>
+    <sys:String x:Key="S_InstallOnMic">Bu mikrofona kur</sys:String>
+    <sys:String x:Key="S_Wait">Bekle…</sys:String>
+    <sys:String x:Key="S_Uninstall">Kaldır</sys:String>
+    <sys:String x:Key="S_DiscordTip">Discord ipucu: normal mikrofonun seçili kalsın; Ses ve Görüntü'den Gürültü Engelleme = Yok, Yankı İptali = Kapalı yap.</sys:String>
+
+    <!-- Settings: PTT -->
+    <sys:String x:Key="S_CapBasic">TEMEL AYARLAR</sys:String>
+    <sys:String x:Key="S_PttEnableTitle">Otomatik Bas-Konuş (Auto-PTT)</sys:String>
+    <sys:String x:Key="S_PttEnableHint">Mikrofona ses giderken belirlediğin Bas-Konuş tuşunu otomatik basılı tutar.</sys:String>
+    <sys:String x:Key="S_PttDefaultKey">Varsayılan tuş</sys:String>
+    <sys:String x:Key="S_PttDefaultKeyHint">Oyun veya Discord'daki Bas-Konuş tuşu (fare 4/5 dahil).</sys:String>
+    <sys:String x:Key="S_PttReleaseDelay">Bırakma gecikmesi</sys:String>
+    <sys:String x:Key="S_CapPttProfiles">OYUN / UYGULAMA PROFİLLERİ</sys:String>
+    <sys:String x:Key="S_PttProfilesHint">Ön plandaki oyuna veya uygulamaya göre farklı Bas-Konuş tuşu kullan (ör. cs2, VALORANT-Win64-Shipping).</sys:String>
+    <sys:String x:Key="S_Add">Ekle</sys:String>
+
+    <!-- Settings: Wheel -->
+    <sys:String x:Key="S_CapGlobalHotkeys">GENEL KISAYOLLAR</sys:String>
+    <sys:String x:Key="S_WheelOpenTitle">Çarkı aç</sys:String>
+    <sys:String x:Key="S_WheelOpenHint">Basılı tut, sese doğru götür, bırak.</sys:String>
+    <sys:String x:Key="S_StopAllTitle">Tümünü durdur</sys:String>
+    <sys:String x:Key="S_StopAllHint">Çalan her sesi anında keser.</sys:String>
+    <sys:String x:Key="S_RandomPlayTitle">Rastgele ses çal</sys:String>
+    <sys:String x:Key="S_RandomPlayHint">Seçili listeden rastgele bir ses çalar.</sys:String>
+    <sys:String x:Key="S_CapWheelLook">ÇARK GÖRÜNÜMÜ</sys:String>
+    <sys:String x:Key="S_WheelSize">Çark boyutu</sys:String>
+    <sys:String x:Key="S_WheelAtCenterTitle">Ekranın ortasında açılsın</sys:String>
+    <sys:String x:Key="S_WheelAtCenterHint">Kapalıyken imlecin olduğu yerde açılır.</sys:String>
+    <sys:String x:Key="S_WheelBlockTitle">Açıkken oyuna tuş gitmesin</sys:String>
+    <sys:String x:Key="S_WheelBlockHint">Çark açıkken fare hareketlerini, tıklamalarını ve klavye tuşlarını oyundan engeller.</sys:String>
+    <sys:String x:Key="S_WheelPagingHint">12'den fazla ses içeren listeler çarkta otomatik sayfalara ayrılır; fare tekerleği sayfalar ve listeler arasında geçiş yapar.</sys:String>
+
+    <!-- Settings: OSD -->
+    <sys:String x:Key="S_CapOsd">OYUN İÇİ MİNİ BİLDİRİM</sys:String>
+    <sys:String x:Key="S_Preview">Önizle</sys:String>
+    <sys:String x:Key="S_OsdEnableTitle">Mini bildirimi göster (OSD)</sys:String>
+    <sys:String x:Key="S_OsdEnableHint">Sağ alt köşede odak çalmayan ve tıklamaları geçiren bildirim.</sys:String>
+    <sys:String x:Key="S_OsdOnPlayTitle">Ses çaldığında göster</sys:String>
+    <sys:String x:Key="S_OsdOnPlayHint">Ses başlatıldığında, rastgele çalındığında veya tümü durdurulduğunda gösterir.</sys:String>
+    <sys:String x:Key="S_OsdOnClipTitle">Klip alındığında göster</sys:String>
+    <sys:String x:Key="S_OsdOnClipHint">Anlık klip kısayoluyla kayıt alındığında gösterir.</sys:String>
+
+    <!-- Settings: App -->
+    <sys:String x:Key="S_CapAppearance">GÖRÜNÜM</sys:String>
+    <sys:String x:Key="S_Language">Dil</sys:String>
+    <sys:String x:Key="S_System">Sistem</sys:String>
+    <sys:String x:Key="S_Theme">Tema</sys:String>
+    <sys:String x:Key="S_ThemeLight">Açık</sys:String>
+    <sys:String x:Key="S_ThemeDark">Koyu</sys:String>
+    <sys:String x:Key="S_AccentColor">Vurgu rengi</sys:String>
+    <sys:String x:Key="S_CapGeneral">GENEL</sys:String>
+    <sys:String x:Key="S_StartWindowsTitle">Windows ile başlat</sys:String>
+    <sys:String x:Key="S_StartWindowsHint">Oturum açıldığında arka planda otomatik başlar.</sys:String>
+    <sys:String x:Key="S_CloseTrayTitle">Kapatınca tepsiye gizle</sys:String>
+    <sys:String x:Key="S_CloseTrayHint">Kısayollar ve çark arka planda çalışmaya devam eder.</sys:String>
+    <sys:String x:Key="S_AutoFormatTitle">Yeni ses adlarını otomatik düzenle</sys:String>
+    <sys:String x:Key="S_AutoFormatHint">Dosya adlarındaki _ ve - işaretlerini temizler, baş harfleri büyütür.</sys:String>
+    <sys:String x:Key="S_AutoEmojiTitle">Yeni seslere otomatik emoji</sys:String>
+    <sys:String x:Key="S_AutoEmojiHint">Dosya adındaki kelimelere göre otomatik emoji atar.</sys:String>
+    <sys:String x:Key="S_CapVersion">SÜRÜM</sys:String>
+    <sys:String x:Key="S_Updates">Güncellemeler</sys:String>
+    <sys:String x:Key="S_AutoCheckUpdatesTitle">Güncellemeleri otomatik kontrol et</sys:String>
+    <sys:String x:Key="S_AutoCheckUpdatesHint">Açılışta GitHub'da yeni sürüm olup olmadığını kontrol eder.</sys:String>
+    <sys:String x:Key="S_OpenRelease">Sürümü aç</sys:String>
+    <sys:String x:Key="S_InstallUpdate">İndir ve güncelle</sys:String>
+    <sys:String x:Key="S_CheckUpdates">Güncellemeleri kontrol et</sys:String>
+</ResourceDictionary>

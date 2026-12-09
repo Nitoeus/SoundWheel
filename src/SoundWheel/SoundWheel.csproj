@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms only for the tray icon (NotifyIcon). -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\SoundWheel.ico</ApplicationIcon>
+    <RootNamespace>SoundWheel</RootNamespace>
+    <AssemblyName>SoundWheel</AssemblyName>
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="NAudio.Vorbis" Version="1.5.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.1" />
+  </ItemGroup>
+
+  <!-- The microphone module is shipped next to SoundWheel.exe (not inside the single file),
+       because installing it copies it to Program Files. Build it with native/build.ps1. -->
+  <PropertyGroup>
+    <NativeApoDll>$(MSBuildThisFileDirectory)..\..\native\bin\x64\SoundWheelApo.dll</NativeApoDll>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(NativeApoDll)')">
+    <None Include="$(NativeApoDll)" Link="SoundWheelApo.dll" CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+  <Target Name="WarnMissingApo" BeforeTargets="Build" Condition="!Exists('$(NativeApoDll)')">
+    <Warning Text="SoundWheelApo.dll not found. Run native/build.ps1 to build the microphone module." />
+  </Target>
+
+  <ItemGroup>
+    <Resource Include="Assets\SoundWheel.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SoundWheel.Tests" />
+  </ItemGroup>
+
+</Project>

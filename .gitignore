@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+native/bin/
+native/obj/
+*.user
+*.suo
+.vs/
+.claude/
+yedekler/

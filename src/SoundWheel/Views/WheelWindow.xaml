@@ -1,0 +1,55 @@
+<Window x:Class="SoundWheel.Views.WheelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="clr-namespace:SoundWheel.Controls"
+        xmlns:vm="clr-namespace:SoundWheel.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:WheelViewModel}"
+        Title="SoundWheel"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="True"
+        Focusable="False"
+        IsHitTestVisible="False"
+        SizeToContent="Manual"
+        Width="428" Height="428">
+    <!-- The whole content scales/fades as one unit for the open/close animation. -->
+    <Grid x:Name="Root" RenderTransformOrigin="0.5,0.5" Opacity="0">
+        <Grid.RenderTransform>
+            <ScaleTransform x:Name="RootScale" ScaleX="0.85" ScaleY="0.85" />
+        </Grid.RenderTransform>
+
+        <controls:RadialMenu x:Name="Menu"
+                             Width="{Binding WheelSize}"
+                             Height="{Binding WheelSize}"
+                             Opacity="{Binding WheelOpacity}"
+                             Items="{Binding Items}"
+                             SelectedIndex="{Binding SelectedIndex}"
+                             PointerOffset="{Binding PointerOffset}"
+                             DeadZoneRadius="{Binding DeadZoneRadius}"
+                             PageText="{Binding PageText}"
+                             PageIcon="{Binding PageIcon}"
+                             PageIndex="{Binding PageIndex}"
+                             PageCount="{Binding PageCount}"
+                             AccentBrush="{Binding AccentBrush}"
+                             Progress="{Binding Progress}"
+                             CancelText="{Binding CancelText}"
+                             RenderTransformOrigin="0.5,0.5">
+            <controls:RadialMenu.CacheMode>
+                <BitmapCache EnableClearType="True" />
+            </controls:RadialMenu.CacheMode>
+            <controls:RadialMenu.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform x:Name="MenuScale" ScaleX="1" ScaleY="1" />
+                    <RotateTransform x:Name="MenuRotation" Angle="0" />
+                </TransformGroup>
+            </controls:RadialMenu.RenderTransform>
+        </controls:RadialMenu>
+    </Grid>
+</Window>

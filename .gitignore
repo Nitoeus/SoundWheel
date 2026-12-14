@@ -1,0 +1,32 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+
+# Native C++ APO
+native/bin/
+native/obj/
+*.obj
+*.pdb
+
+# Build & release artifacts
+dist/
+releases/
+
+# Logs & local files
+*.log
+.env
+.env.*
+backup/
+
+# IDE / OS / AI tools
+.vscode/
+.idea/
+.claude/
+.superpowers/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,194 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Sidebar & Main -->
+    <sys:String x:Key="S_AppSubtitle">soundboard</sys:String>
+    <sys:String x:Key="S_ListsCaption">LISTS</sys:String>
+    <sys:String x:Key="S_NewList">New list</sys:String>
+    <sys:String x:Key="S_ImportPackTip">Import pack (.swpack)</sys:String>
+    <sys:String x:Key="S_ShortcutsCardTitle">Shortcuts</sys:String>
+    <sys:String x:Key="S_Wheel">Wheel</sys:String>
+    <sys:String x:Key="S_Stop">Stop</sys:String>
+    <sys:String x:Key="S_Clip">Clip</sys:String>
+    <sys:String x:Key="S_WheelCardHint">Scroll: page / list · Right-click: cancel</sys:String>
+    <sys:String x:Key="S_Settings">Settings</sys:String>
+    <sys:String x:Key="S_SearchPlaceholder">Search  (Ctrl + F)</sys:String>
+    <sys:String x:Key="S_Folder">Folder</sys:String>
+    <sys:String x:Key="S_AddSound">Add sound</sys:String>
+    <sys:String x:Key="S_ColName">NAME</sys:String>
+    <sys:String x:Key="S_ColDuration">TIME</sys:String>
+    <sys:String x:Key="S_ColHotkey">HOTKEY</sys:String>
+    <sys:String x:Key="S_ColVolSpeed">VOL / SPEED</sys:String>
+    <sys:String x:Key="S_EmptyListTitle">This list is empty</sys:String>
+    <sys:String x:Key="S_EmptyListHint">Drag &amp; drop audio files here or add them below.&#x0a;wav · mp3 · ogg · flac · m4a · wma</sys:String>
+    <sys:String x:Key="S_AddFolder">Add folder</sys:String>
+    <sys:String x:Key="S_NoSearchResults">No matching sounds</sys:String>
+    <sys:String x:Key="S_DropHint">Drop to add to list</sys:String>
+    <sys:String x:Key="S_MissingRowHint">File missing — right-click → Relink file</sys:String>
+    <sys:String x:Key="S_HoldBadge">Hold</sys:String>
+
+    <!-- Playing bar -->
+    <sys:String x:Key="S_NothingPlaying">Nothing playing</sys:String>
+    <sys:String x:Key="S_IdleHint">Double-click, press a hotkey or use the wheel</sys:String>
+    <sys:String x:Key="S_PlayingHeadphones">Playing · headphones</sys:String>
+    <sys:String x:Key="S_PlayingBoth">Playing · headphones + mic</sys:String>
+    <sys:String x:Key="S_Overlap">Overlap</sys:String>
+    <sys:String x:Key="S_Microphone">Microphone</sys:String>
+
+    <!-- Context Menus & Popups -->
+    <sys:String x:Key="S_Remove">Remove</sys:String>
+    <sys:String x:Key="S_EmojiSearchPlaceholder">Search emoji (cat, fire, laugh…) or paste</sys:String>
+    <sys:String x:Key="S_SpeedTitle">Speed / Pitch</sys:String>
+    <sys:String x:Key="S_ResetSpeed">Reset (1x)</sys:String>
+    <sys:String x:Key="S_Rename">Rename</sys:String>
+    <sys:String x:Key="S_PickEmoji">Choose emoji…</sys:String>
+    <sys:String x:Key="S_ShowOnWheel">Show on wheel</sys:String>
+    <sys:String x:Key="S_AutoFillEmojis">Auto-fill emojis</sys:String>
+    <sys:String x:Key="S_NormalizeBoard">Normalize sound levels</sys:String>
+    <sys:String x:Key="S_ExportPack">Export pack (.swpack)…</sys:String>
+    <sys:String x:Key="S_ImportPack">Import pack (.swpack)…</sys:String>
+    <sys:String x:Key="S_MoveUp">Move up</sys:String>
+    <sys:String x:Key="S_MoveDown">Move down</sys:String>
+    <sys:String x:Key="S_RelinkFolder">Find missing files in folder…</sys:String>
+    <sys:String x:Key="S_RemoveMissing">Remove missing sounds</sys:String>
+    <sys:String x:Key="S_DeleteList">Delete list</sys:String>
+    <sys:String x:Key="S_LoopPlay">Loop playback</sys:String>
+    <sys:String x:Key="S_HoldToPlay">Hold to play</sys:String>
+    <sys:String x:Key="S_Trim">Trim…</sys:String>
+    <sys:String x:Key="S_NormalizeSound">Normalize level</sys:String>
+    <sys:String x:Key="S_AddVariants">Add random variants…</sys:String>
+    <sys:String x:Key="S_ClearVariants">Clear variants</sys:String>
+    <sys:String x:Key="S_RelinkSound">Relink file…</sys:String>
+    <sys:String x:Key="S_ShowInFolder">Show in folder</sys:String>
+    <sys:String x:Key="S_ClearHotkey">Clear hotkey</sys:String>
+    <sys:String x:Key="S_RemoveFromList">Remove from list</sys:String>
+
+    <!-- Settings Navigation & Headers -->
+    <sys:String x:Key="S_SettingsSubtitle">SoundWheel preferences</sys:String>
+    <sys:String x:Key="S_OpenDataFolder">Open data folder</sys:String>
+    <sys:String x:Key="S_NavSound">Audio</sys:String>
+    <sys:String x:Key="S_NavMic">Microphone</sys:String>
+    <sys:String x:Key="S_NavClips">Instant Clip</sys:String>
+    <sys:String x:Key="S_NavPtt">Push-to-Talk</sys:String>
+    <sys:String x:Key="S_NavWheel">Wheel &amp; Hotkeys</sys:String>
+    <sys:String x:Key="S_NavOsd">Notifications</sys:String>
+    <sys:String x:Key="S_NavApp">App</sys:String>
+
+    <sys:String x:Key="S_HdrSoundSub">Output device and playback behavior</sys:String>
+    <sys:String x:Key="S_HdrMicSub">Microphone routing, noise suppression and module</sys:String>
+    <sys:String x:Key="S_HdrClipsSub">Capture the last seconds of desktop, game and Discord audio</sys:String>
+    <sys:String x:Key="S_HdrPttTitle">Auto Push-to-Talk</sys:String>
+    <sys:String x:Key="S_HdrPttSub">Automatically holds your Push-to-Talk key while sounds play to mic</sys:String>
+    <sys:String x:Key="S_HdrWheelSub">Global hotkeys and wheel appearance</sys:String>
+    <sys:String x:Key="S_HdrOsdTitle">In-Game Notification</sys:String>
+    <sys:String x:Key="S_HdrOsdSub">Click-through transparent mini toast in the bottom-right corner</sys:String>
+    <sys:String x:Key="S_HdrAppSub">Language, theme, general behavior and version info</sys:String>
+
+    <!-- Settings: Sound -->
+    <sys:String x:Key="S_CapOutputPlay">OUTPUT &amp; PLAYBACK</sys:String>
+    <sys:String x:Key="S_OutputDevice">Output device</sys:String>
+    <sys:String x:Key="S_OutputDeviceHint">Headphones or speakers where you hear sounds.</sys:String>
+    <sys:String x:Key="S_OverlapTitle">Overlap sounds</sys:String>
+    <sys:String x:Key="S_OverlapHint">When off, starting a new sound stops the previous one.</sys:String>
+
+    <!-- Settings: Clips -->
+    <sys:String x:Key="S_CapRecording">RECORDING</sys:String>
+    <sys:String x:Key="S_ClipEnableTitle">Enable instant clip recording</sys:String>
+    <sys:String x:Key="S_ClipEnableHint">Buffers the last seconds in memory (~2 MB RAM) and saves them to the “Clips” list on hotkey.</sys:String>
+    <sys:String x:Key="S_ClipHotkeyTitle">Save clip hotkey</sys:String>
+    <sys:String x:Key="S_ClipHotkeyHint">Saves the buffered audio when pressed.</sys:String>
+    <sys:String x:Key="S_ClipDuration">Buffer duration</sys:String>
+    <sys:String x:Key="S_ClipAutoTrimTitle">Auto-trim silence</sys:String>
+    <sys:String x:Key="S_ClipAutoTrimHint">Strips leading and trailing silence from saved clips.</sys:String>
+    <sys:String x:Key="S_CapStorage">STORAGE</sys:String>
+    <sys:String x:Key="S_SavedClips">Saved clips</sys:String>
+    <sys:String x:Key="S_OpenFolder">Open folder</sys:String>
+    <sys:String x:Key="S_CleanupUnused">Clean up unused</sys:String>
+
+    <!-- Settings: Mic -->
+    <sys:String x:Key="S_CapTransfer">ROUTING</sys:String>
+    <sys:String x:Key="S_SendToMicTitle">Send sounds to microphone</sys:String>
+    <sys:String x:Key="S_SendToMicHint">Others hear your sounds in Discord, games and recordings.</sys:String>
+    <sys:String x:Key="S_MicVolumeTitle">Sound level in microphone</sys:String>
+    <sys:String x:Key="S_MuteMicTitle">Mute my mic while playing</sys:String>
+    <sys:String x:Key="S_MuteMicHint">Temporarily mutes your own voice while a sound plays.</sys:String>
+    <sys:String x:Key="S_CapAdvanced">ADVANCED</sys:String>
+    <sys:String x:Key="S_NoiseTitle">Noise suppression (RNNoise)</sys:String>
+    <sys:String x:Key="S_NoiseEnableTitle">Clean background noise</sys:String>
+    <sys:String x:Key="S_NoiseEnableHint">Removes fan &amp; keyboard noise; soundboard clips are never filtered. Set Discord Noise Suppression to “None”.</sys:String>
+    <sys:String x:Key="S_NoiseStrength">Suppression strength</sys:String>
+    <sys:String x:Key="S_VoiceGateTitle">Lower mic when not speaking</sys:String>
+    <sys:String x:Key="S_VoiceGateHint">Blocks keyboard and mouse clicks between words.</sys:String>
+    <sys:String x:Key="S_GateThreshold">Gate threshold</sys:String>
+    <sys:String x:Key="S_MicModuleTitle">Microphone module &amp; setup</sys:String>
+    <sys:String x:Key="S_MicModuleSub">Windows audio effect installation and Discord tip.</sys:String>
+    <sys:String x:Key="S_MicModuleDesc">Windows audio module that mixes sounds into your mic. Installed once and shared with SoundWheel Studio.</sys:String>
+    <sys:String x:Key="S_Install">Install</sys:String>
+    <sys:String x:Key="S_InstallOnMic">Install on this mic</sys:String>
+    <sys:String x:Key="S_Wait">Wait…</sys:String>
+    <sys:String x:Key="S_Uninstall">Uninstall</sys:String>
+    <sys:String x:Key="S_DiscordTip">Discord tip: keep your normal mic selected; set Voice &amp; Video → Noise Suppression = None, Echo Cancellation = Off.</sys:String>
+
+    <!-- Settings: PTT -->
+    <sys:String x:Key="S_CapBasic">BASIC</sys:String>
+    <sys:String x:Key="S_PttEnableTitle">Auto Push-to-Talk (Auto-PTT)</sys:String>
+    <sys:String x:Key="S_PttEnableHint">Automatically holds your Push-to-Talk key while sounds play into the mic.</sys:String>
+    <sys:String x:Key="S_PttDefaultKey">Default key</sys:String>
+    <sys:String x:Key="S_PttDefaultKeyHint">Your game or Discord Push-to-Talk key (including Mouse 4/5).</sys:String>
+    <sys:String x:Key="S_PttReleaseDelay">Release delay</sys:String>
+    <sys:String x:Key="S_CapPttProfiles">GAME / APP PROFILES</sys:String>
+    <sys:String x:Key="S_PttProfilesHint">Use a different Push-to-Talk key per focused app (e.g. cs2, VALORANT-Win64-Shipping).</sys:String>
+    <sys:String x:Key="S_Add">Add</sys:String>
+
+    <!-- Settings: Wheel -->
+    <sys:String x:Key="S_CapGlobalHotkeys">GLOBAL HOTKEYS</sys:String>
+    <sys:String x:Key="S_WheelOpenTitle">Open wheel</sys:String>
+    <sys:String x:Key="S_WheelOpenHint">Hold, move towards a sound, release.</sys:String>
+    <sys:String x:Key="S_StopAllTitle">Stop all</sys:String>
+    <sys:String x:Key="S_StopAllHint">Stops every playing sound immediately.</sys:String>
+    <sys:String x:Key="S_RandomPlayTitle">Play random sound</sys:String>
+    <sys:String x:Key="S_RandomPlayHint">Plays a random sound from the active list.</sys:String>
+    <sys:String x:Key="S_CapWheelLook">WHEEL APPEARANCE</sys:String>
+    <sys:String x:Key="S_WheelSize">Wheel size</sys:String>
+    <sys:String x:Key="S_WheelAtCenterTitle">Open at screen center</sys:String>
+    <sys:String x:Key="S_WheelAtCenterHint">When off, opens at the cursor position.</sys:String>
+    <sys:String x:Key="S_WheelBlockTitle">Block game input while open</sys:String>
+    <sys:String x:Key="S_WheelBlockHint">Prevents mouse movement, clicks and keys from reaching the game while the wheel is open.</sys:String>
+    <sys:String x:Key="S_WheelPagingHint">Lists with more than 12 sounds automatically split into wheel pages; scroll wheel switches pages and lists.</sys:String>
+
+    <!-- Settings: OSD -->
+    <sys:String x:Key="S_CapOsd">IN-GAME MINI NOTIFICATION</sys:String>
+    <sys:String x:Key="S_Preview">Preview</sys:String>
+    <sys:String x:Key="S_OsdEnableTitle">Show mini notification (OSD)</sys:String>
+    <sys:String x:Key="S_OsdEnableHint">Click-through toast in the bottom-right corner that never steals focus.</sys:String>
+    <sys:String x:Key="S_OsdOnPlayTitle">Show when a sound plays</sys:String>
+    <sys:String x:Key="S_OsdOnPlayHint">Displays when a sound starts, random plays, or all sounds stop.</sys:String>
+    <sys:String x:Key="S_OsdOnClipTitle">Show when a clip is saved</sys:String>
+    <sys:String x:Key="S_OsdOnClipHint">Displays when an instant clip is captured via hotkey.</sys:String>
+
+    <!-- Settings: App -->
+    <sys:String x:Key="S_CapAppearance">APPEARANCE</sys:String>
+    <sys:String x:Key="S_Language">Language</sys:String>
+    <sys:String x:Key="S_System">System</sys:String>
+    <sys:String x:Key="S_Theme">Theme</sys:String>
+    <sys:String x:Key="S_ThemeLight">Light</sys:String>
+    <sys:String x:Key="S_ThemeDark">Dark</sys:String>
+    <sys:String x:Key="S_AccentColor">Accent color</sys:String>
+    <sys:String x:Key="S_CapGeneral">GENERAL</sys:String>
+    <sys:String x:Key="S_StartWindowsTitle">Start with Windows</sys:String>
+    <sys:String x:Key="S_StartWindowsHint">Starts automatically in the background at sign-in.</sys:String>
+    <sys:String x:Key="S_CloseTrayTitle">Minimize to tray on close</sys:String>
+    <sys:String x:Key="S_CloseTrayHint">Hotkeys and the wheel keep working in the background.</sys:String>
+    <sys:String x:Key="S_AutoFormatTitle">Auto-format new sound names</sys:String>
+    <sys:String x:Key="S_AutoFormatHint">Cleans _ and - characters and capitalizes words when adding files.</sys:String>
+    <sys:String x:Key="S_AutoEmojiTitle">Auto-assign emoji to new sounds</sys:String>
+    <sys:String x:Key="S_AutoEmojiHint">Picks a matching emoji based on words in the filename.</sys:String>
+    <sys:String x:Key="S_CapVersion">VERSION</sys:String>
+    <sys:String x:Key="S_Updates">Updates</sys:String>
+    <sys:String x:Key="S_AutoCheckUpdatesTitle">Check for updates automatically</sys:String>
+    <sys:String x:Key="S_AutoCheckUpdatesHint">Checks GitHub on startup for new releases.</sys:String>
+    <sys:String x:Key="S_OpenRelease">Open release</sys:String>
+    <sys:String x:Key="S_InstallUpdate">Download &amp; update</sys:String>
+    <sys:String x:Key="S_CheckUpdates">Check for updates</sys:String>
+</ResourceDictionary>

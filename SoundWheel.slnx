@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SoundWheel/SoundWheel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SoundWheel.Tests/SoundWheel.Tests.csproj" />
+  </Folder>
+</Solution>

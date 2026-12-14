@@ -1,0 +1,4 @@
+LIBRARY SoundWheelApo
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

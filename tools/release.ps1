@@ -75,6 +75,10 @@ $readme = Join-Path $root 'README.md'
 if (Test-Path $readme) {
     Copy-Item $readme $portableStaging
 }
+$license = Join-Path $root 'LICENSE'
+if (Test-Path $license) {
+    Copy-Item $license (Join-Path $portableStaging 'LICENSE.txt')
+}
 
 Compress-Archive -Path (Join-Path $portableStaging '*') -DestinationPath $portableZip -CompressionLevel Optimal
 Remove-Item $portableStaging -Recurse -Force

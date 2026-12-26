@@ -1,0 +1,13 @@
+[package]
+name = "soundwheel-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+log.workspace = true
+parking_lot.workspace = true
+soundwheel-core.workspace = true
+symphonia = { version = "0.6.1", default-features = false, features = ["wav", "pcm", "mp3", "ogg", "vorbis", "flac"] }
+windows.workspace = true

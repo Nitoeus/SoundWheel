@@ -1,0 +1,23 @@
+[package]
+name = "soundwheel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+build = "build.rs"
+
+[[bin]]
+name = "SoundWheel"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "glow"] }
+log.workspace = true
+parking_lot.workspace = true
+rfd = "0.18.0"
+soundwheel-audio.workspace = true
+soundwheel-core.workspace = true
+soundwheel-platform.workspace = true
+
+[build-dependencies]
+winresource = "0.1"

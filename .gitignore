@@ -1,0 +1,15 @@
+# Build output
+/target/
+/releases/
+/native/bin/
+/native/obj/
+
+# Local configuration and secrets
+.env
+
+# Editors and Windows
+*.log
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

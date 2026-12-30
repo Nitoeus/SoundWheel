@@ -29,7 +29,8 @@ impl App {
     }
 
     fn output_box(&self, ui: &mut Ui, s: &AppSettings) {
-        let devices = self.engine.device_list().outputs;
+        let list = self.engine.device_list();
+        let devices = &list.outputs;
         let current = s.output_device_id.as_deref();
         let name = match current {
             None => t("default_device"),
@@ -45,7 +46,7 @@ impl App {
             .show_ui(ui, |ui| {
                 let mut choice = s.output_device_id.clone();
                 ui.selectable_value(&mut choice, None, t("default_device"));
-                for device in &devices {
+                for device in devices {
                     ui.selectable_value(&mut choice, Some(device.id.clone()), &device.name);
                 }
                 if choice != s.output_device_id {

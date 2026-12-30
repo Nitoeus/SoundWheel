@@ -1,5 +1,6 @@
 //! Short messages at the bottom of the window.
 
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use parking_lot::Mutex;
@@ -44,7 +45,8 @@ pub struct Notice {
 #[derive(Default)]
 struct List {
     next_id: u64,
-    notices: Vec<Notice>,
+    /// Shared with the window, which looks at them on every frame.
+    notices: Vec<Arc<Notice>>,
 }
 
 #[derive(Default)]
@@ -59,13 +61,13 @@ impl Notices {
         list.next_id += 1;
         let until = Instant::now() + Duration::from_secs(seconds);
         let id = list.next_id;
-        list.notices.push(Notice {
+        list.notices.push(Arc::new(Notice {
             id,
             text,
             kind,
             action,
             until,
-        });
+        }));
     }
 
     pub fn info(&self, text: impl Into<String>) {
@@ -92,11 +94,11 @@ impl Notices {
     pub fn take(&self, id: u64) -> Option<Notice> {
         let mut list = self.0.lock();
         let index = list.notices.iter().position(|n| n.id == id)?;
-        Some(list.notices.remove(index))
+        Some(Arc::unwrap_or_clone(list.notices.remove(index)))
     }
 
     /// The notices to show now; old ones are dropped.
-    pub fn current(&self) -> Vec<Notice> {
+    pub fn current(&self) -> Vec<Arc<Notice>> {
         let now = Instant::now();
         let mut list = self.0.lock();
         list.notices.retain(|n| n.until > now);

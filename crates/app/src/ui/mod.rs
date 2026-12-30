@@ -3,6 +3,7 @@
 mod dialogs;
 mod hotkey_button;
 mod notices;
+mod now_playing;
 mod player_bar;
 mod settings;
 mod sidebar;
@@ -28,6 +29,8 @@ use theme::palette;
 
 /// Redraw pace while a sound plays.
 const PLAYING_FRAME: Duration = Duration::from_millis(33);
+/// The same while another program, such as a game, is in use.
+const BACKGROUND_FRAME: Duration = Duration::from_millis(200);
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Page {
@@ -42,12 +45,11 @@ struct View {
 }
 
 impl View {
-    fn progress(&self, sound_id: &str) -> Option<f32> {
+    fn playing(&self, sound_id: &str) -> Option<&NowPlaying> {
         self.playing
             .iter()
             .rev()
             .find(|p| p.sound_id == sound_id && !p.stopping)
-            .map(|p| p.progress)
     }
 }
 
@@ -281,7 +283,12 @@ impl eframe::App for App {
         self.show_notices(&ctx);
         self.drop_hint(ui);
         if !view.playing.is_empty() {
-            ctx.request_repaint_after(PLAYING_FRAME);
+            let focused = ctx.input(|i| i.focused);
+            ctx.request_repaint_after(if focused {
+                PLAYING_FRAME
+            } else {
+                BACKGROUND_FRAME
+            });
         }
     }
 

@@ -21,7 +21,7 @@ use super::widgets::{
 use super::{App, Page, View};
 use crate::engine::UpdateState;
 
-const ROW_HEIGHT: f32 = 40.0;
+const ROW_HEIGHT: f32 = 42.0;
 
 /// A list being dragged to another place.
 struct BoardDrag(String);
@@ -161,7 +161,7 @@ impl App {
             self.engine.find_missing_in_folder(id.clone());
         }
         if menu_item(ui, icons::REMOVE, t("remove_missing")) {
-            self.engine.remove_missing(&id);
+            self.engine.remove_missing(id.clone());
         }
         ui.separator();
         if menu_item(ui, icons::EXPORT, t("export_pack")) {
@@ -252,14 +252,7 @@ fn board_row(ui: &mut Ui, board: &Board, active: bool) -> (Response, Response) {
         font(16.0),
         p.text,
     );
-    let count = board.sounds.len().to_string();
-    let count = painter.text(
-        pos2(rect.right() - 36.0, y),
-        Align2::RIGHT_CENTER,
-        count,
-        font(12.0),
-        p.subtle,
-    );
+
     let name_font = if active { bold(14.0) } else { font(14.0) };
     let color = if board.show_on_wheel {
         p.text
@@ -267,19 +260,32 @@ fn board_row(ui: &mut Ui, board: &Board, active: bool) -> (Response, Response) {
         p.secondary
     };
     let left = rect.left() + 42.0;
-    let galley = line(ui, &board.name, name_font, color, count.left() - left - 8.0);
+    let galley = line(
+        ui,
+        &board.name,
+        name_font,
+        color,
+        rect.right() - left - 38.0,
+    );
     painter.galley(pos2(left, y - galley.size().y / 2.0), galley, color);
     let button = Rect::from_center_size(
         pos2(rect.right() - 18.0, y),
         Vec2::splat(CONTROL_HEIGHT - 4.0),
     );
-    let more = icon_button_at(
-        ui,
-        button,
-        response.id.with("menu"),
-        icons::MORE,
-        t("options"),
-    );
+    // The number of sounds makes room for the menu once the mouse or the keyboard is here.
+    let id = response.id.with("menu");
+    let in_use = ui.rect_contains_pointer(rect)
+        || response.has_focus()
+        || ui.memory(|m| m.has_focus(id))
+        || Popup::is_id_open(ui.ctx(), id.with("popup"));
+    let more = if in_use {
+        icon_button_at(ui, button, id, icons::MORE, t("options"))
+    } else {
+        let count = board.sounds.len().to_string();
+        let right = pos2(rect.right() - 12.0, y);
+        painter.text(right, Align2::RIGHT_CENTER, count, font(12.0), p.subtle);
+        ui.interact(button, id, Sense::click())
+    };
     (response.on_hover_cursor(CursorIcon::PointingHand), more)
 }
 

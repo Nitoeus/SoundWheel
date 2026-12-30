@@ -9,10 +9,10 @@ use crate::ui::App;
 use crate::ui::theme::{font, icon_font, icons, palette};
 use crate::ui::widgets::hover_color;
 
-const BUTTON_SIZE: f32 = 34.0;
-const EMOJI_CENTER: f32 = EDGE + BUTTON_SIZE + 24.0;
+const BUTTON_SIZE: f32 = 36.0;
+const EMOJI_CENTER: f32 = EDGE + BUTTON_SIZE + 26.0;
 /// Where the name starts, from the left edge of the row.
-pub const NAME_LEFT: f32 = EMOJI_CENTER + 22.0;
+pub const NAME_LEFT: f32 = EMOJI_CENTER + 24.0;
 
 impl App {
     pub(super) fn play_button(&self, ui: &Ui, row: Rect, sound: &Sound, playing: bool) {
@@ -30,7 +30,7 @@ impl App {
         let (fill, color) = if playing || response.hovered() || response.has_focus() {
             (p.accent, p.on_accent)
         } else {
-            (p.accent.gamma_multiply(0.16), p.accent)
+            (p.accent.gamma_multiply(0.14), p.accent)
         };
         let fill = hover_color(ui, &response, fill, p.accent);
         let painter = ui.painter();
@@ -40,7 +40,7 @@ impl App {
             pos2(row.left() + EMOJI_CENTER, row.center().y),
             Align2::CENTER_CENTER,
             sound.icon.as_deref().unwrap_or("\u{1F3B5}"),
-            font(20.0),
+            font(21.0),
             p.text,
         );
         let response = response

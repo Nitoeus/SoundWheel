@@ -2,6 +2,7 @@
 
 mod hooks;
 mod keys;
+mod layout;
 mod mouse;
 mod ptt;
 mod send;
@@ -9,6 +10,7 @@ mod send;
 use soundwheel_core::model::HotkeyBinding;
 
 pub use hooks::Hooks;
+pub use layout::layout_key_name;
 pub use ptt::PushToTalk;
 
 /// What a hotkey does.

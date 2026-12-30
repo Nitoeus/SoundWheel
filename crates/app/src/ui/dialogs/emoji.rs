@@ -3,7 +3,7 @@
 use eframe::egui::{
     Align2, CursorIcon, Margin, Response, Role, ScrollArea, Sense, TextEdit, Ui, WidgetInfo, vec2,
 };
-use soundwheel_core::emoji;
+use soundwheel_core::emoji::{self, EmojiGroup};
 use soundwheel_core::i18n::t;
 
 use super::title;
@@ -22,6 +22,8 @@ pub enum EmojiTarget {
 pub struct EmojiDialog {
     target: EmojiTarget,
     search: String,
+    /// What the search found; only read again when its text changes.
+    found: Vec<EmojiGroup>,
     first_frame: bool,
 }
 
@@ -30,6 +32,7 @@ impl EmojiDialog {
         Self {
             target,
             search: String::new(),
+            found: emoji::groups(),
             first_frame: true,
         }
     }
@@ -55,6 +58,9 @@ impl EmojiDialog {
             .desired_width(f32::INFINITY);
         let response = ui.add(search);
         focus_ring(ui, &response);
+        if response.changed() {
+            self.found = emoji::search(&self.search);
+        }
         if std::mem::take(&mut self.first_frame) {
             response.request_focus();
         }
@@ -66,14 +72,8 @@ impl EmojiDialog {
             .auto_shrink(false)
             .show(ui, |ui| {
                 ui.spacing_mut().item_spacing = vec2(0.0, 0.0);
-                if self.search.trim().is_empty() {
-                    for group in emoji::groups() {
-                        section(ui, group.name, &group.emojis, &mut chosen);
-                    }
-                } else {
-                    for group in emoji::search(&self.search) {
-                        section(ui, group.name, &group.emojis, &mut chosen);
-                    }
+                for group in &self.found {
+                    section(ui, group.name, &group.emojis, &mut chosen);
                 }
             });
         ui.add_space(8.0);

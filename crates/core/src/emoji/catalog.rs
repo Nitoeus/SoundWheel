@@ -1,7 +1,8 @@
 use std::sync::OnceLock;
 
-use super::guesser::{self, fold};
+use super::guesser;
 use crate::i18n::t;
+use crate::text::fold;
 
 #[derive(Clone, Debug)]
 pub struct EmojiGroup {

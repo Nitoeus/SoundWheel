@@ -4,16 +4,12 @@ use eframe::egui::{
     Align, Align2, CursorIcon, Layout, Rect, Response, Role, Sense, Ui, UiBuilder, Vec2,
     WidgetInfo, pos2, vec2,
 };
-use soundwheel_audio::NowPlaying;
 use soundwheel_audio::mic::MicState;
 use soundwheel_core::i18n::{t, tf};
 
 use super::settings::Section;
 use super::theme::{bold, font, icon_font, icons, palette};
-use super::widgets::{
-    CONTROL_HEIGHT, PERCENT_WIDTH, format_duration, hover_color, icon_button, line, paint_card,
-    slider,
-};
+use super::widgets::{CONTROL_HEIGHT, PERCENT_WIDTH, hover_color, icon_button, paint_card, slider};
 use super::{App, View};
 
 /// Height of the bar with the space around it.
@@ -23,11 +19,11 @@ const CORNER: u8 = 18;
 const VOLUME_WIDTH: f32 = 72.0;
 /// Below this width the switches lose their captions.
 const NARROW: f32 = 600.0;
-const TILE: Vec2 = vec2(80.0, 54.0);
+const TILE: Vec2 = vec2(84.0, 50.0);
 const SWITCH_GAP: f32 = 4.0;
 const STOP_WIDTH: f32 = 54.0;
 
-/// Button with its name and state below the icon.
+/// Button with its name below the icon; its color shows whether it is on.
 struct Switch<'a> {
     icon: &'a str,
     caption: &'a str,
@@ -38,32 +34,31 @@ struct Switch<'a> {
 
 impl Switch<'_> {
     fn show(&self, ui: &mut Ui, captions: bool) -> Response {
+        let label = format!("{} · {}", self.caption, self.state);
+        let tip = format!("{label}\n{}", self.tip);
         if !captions {
-            let tip = format!("{} · {}\n{}", self.caption, self.state, self.tip);
             return icon_button(ui, self.icon, &tip, self.on);
         }
         let p = palette();
         let (rect, response) = ui.allocate_exact_size(TILE, Sense::click());
-        let label = format!("{} · {}", self.caption, self.state);
         response.widget_info(|| WidgetInfo::labeled(Role::Button, ui.is_enabled(), &label));
         let tint = |a| p.accent.gamma_multiply(a);
-        let (fill, color, state) = if self.on {
-            let fill = hover_color(ui, &response, tint(0.15), tint(0.24));
-            (fill, p.accent, p.accent)
+        let (fill, color) = if self.on {
+            let fill = hover_color(ui, &response, tint(0.14), tint(0.22));
+            (fill, p.accent)
         } else {
             let fill = hover_color(ui, &response, p.pressed.gamma_multiply(0.0), p.pressed);
-            (fill, p.text, p.subtle)
+            (fill, p.secondary)
         };
         let painter = ui.painter();
         painter.rect_filled(rect, super::theme::CORNER, fill);
         let row = |y: f32| pos2(rect.center().x, rect.top() + y);
         let center = Align2::CENTER_CENTER;
-        painter.text(row(14.0), center, self.icon, icon_font(15.0), color);
-        painter.text(row(31.0), center, self.caption, bold(11.0), color);
-        painter.text(row(44.0), center, self.state, font(10.5), state);
+        painter.text(row(18.0), center, self.icon, icon_font(17.0), color);
+        painter.text(row(37.0), center, self.caption, bold(11.5), color);
         response
             .on_hover_cursor(CursorIcon::PointingHand)
-            .on_hover_text(self.tip)
+            .on_hover_text(tip)
     }
 }
 
@@ -120,95 +115,6 @@ impl App {
         }
     }
 
-    fn now_playing(&self, ui: &Ui, area: Rect, view: &View) {
-        let p = palette();
-        let Some(current) = view.playing.iter().rev().find(|x| !x.stopping) else {
-            let text = |y: f32, text: &str, font, color| {
-                let galley = line(ui, text, font, color, area.width());
-                ui.painter()
-                    .galley(pos2(area.left(), y - galley.size().y / 2.0), galley, color);
-            };
-            text(
-                area.center().y - 10.0,
-                t("nothing_playing"),
-                bold(14.0),
-                p.secondary,
-            );
-            text(area.center().y + 10.0, t("idle_hint"), font(12.0), p.subtle);
-            return;
-        };
-        let others = view.playing.iter().filter(|x| !x.stopping).count() - 1;
-        let name = if others > 0 {
-            format!("{}  +{others}", current.name)
-        } else {
-            current.name.clone()
-        };
-        let state = if current.on_mic {
-            t("playing_both")
-        } else {
-            t("playing_headphones")
-        };
-        let time = format!(
-            "{} / {}",
-            format_duration((current.progress * current.duration_ms as f32) as u32),
-            format_duration(current.duration_ms)
-        );
-        let top = area.top() + 19.0;
-        let time = ui.painter().text(
-            pos2(area.right(), top),
-            Align2::RIGHT_CENTER,
-            time,
-            font(12.0),
-            p.secondary,
-        );
-        let name = line(
-            ui,
-            &name,
-            bold(14.0),
-            p.text,
-            time.left() - area.left() - 10.0,
-        );
-        ui.painter()
-            .galley(pos2(area.left(), top - name.size().y / 2.0), name, p.text);
-        let state = line(ui, state, font(12.0), p.accent, area.width());
-        ui.painter()
-            .galley(pos2(area.left(), area.top() + 28.0), state, p.accent);
-        let track = Rect::from_min_size(
-            pos2(area.left(), area.top() + 47.0),
-            vec2(area.width(), 16.0),
-        );
-        self.seek_bar(ui, track, current);
-    }
-
-    fn seek_bar(&self, ui: &Ui, area: Rect, current: &NowPlaying) {
-        let p = palette();
-        let response = ui.interact(area, ui.scope_id().with("seek"), Sense::click_and_drag());
-        let mut progress = current.progress.clamp(0.0, 1.0);
-        if let Some(pointer) = response.interact_pointer_pos() {
-            progress = ((pointer.x - area.left()) / area.width()).clamp(0.0, 1.0);
-            // Seek while dragging only when the mouse moved, or the sound would stutter.
-            if response.drag_delta().x != 0.0 || response.clicked() {
-                self.engine.board.player.seek(&current.sound_id, progress);
-            }
-        }
-        let active = response.hovered() || response.dragged();
-        let height = if active { 6.0 } else { 4.0 };
-        let bar = |width: f32| {
-            Rect::from_min_size(
-                pos2(area.left(), area.center().y - height / 2.0),
-                vec2(width, height),
-            )
-        };
-        ui.painter().rect_filled(bar(area.width()), 3, p.track);
-        ui.painter()
-            .rect_filled(bar(area.width() * progress), 3, p.accent);
-        if active {
-            let knob = pos2(area.left() + area.width() * progress, area.center().y);
-            ui.painter().circle_filled(knob, 6.0, p.accent);
-        }
-        response.on_hover_cursor(CursorIcon::PointingHand);
-    }
-
     /// Laid out from the right.
     fn controls(&mut self, ui: &mut Ui, view: &View, slider_width: f32, captions: bool) {
         let s = &view.settings;
@@ -242,7 +148,7 @@ impl App {
             state: if installed {
                 on_off(on)
             } else {
-                t("not_installed_short")
+                t("module_not_installed")
             },
             tip: &self.microphone_tip(s.send_to_mic),
             on,

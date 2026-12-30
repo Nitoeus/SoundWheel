@@ -50,6 +50,11 @@ impl Player {
         self.output.set_device(device);
     }
 
+    /// True while a failure waits for [`take_failure`](Self::take_failure).
+    pub fn has_failed(&self) -> bool {
+        self.output.has_failed()
+    }
+
     /// True once after the output device could not be opened.
     pub fn take_failure(&self) -> bool {
         self.output.take_failure()

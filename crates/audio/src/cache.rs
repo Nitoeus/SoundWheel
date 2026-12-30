@@ -100,11 +100,16 @@ impl SoundCache {
         if path.is_empty() {
             return;
         }
-        self.0
-            .state
-            .lock()
-            .queue
-            .push_back((path.to_owned(), whole));
+        let mut state = self.0.state.lock();
+        // Sounds that must start instantly go before those whose length is only shown.
+        let position = if whole {
+            state.queue.iter().position(|(_, whole)| !whole)
+        } else {
+            None
+        };
+        let position = position.unwrap_or(state.queue.len());
+        state.queue.insert(position, (path.to_owned(), whole));
+        drop(state);
         self.0.wake.notify_one();
     }
 
@@ -185,7 +190,8 @@ impl Shared {
             let Some((path, whole)) = state.queue.pop_front() else {
                 continue;
             };
-            let known = state.lengths.contains_key(&key(&path));
+            // A file that could not be read may be back by now.
+            let known = matches!(state.lengths.get(&key(&path)), Some(Length::Ms(_)));
             drop(state);
             if whole {
                 let _ = self.get(&path); // logged and reported there
@@ -221,11 +227,36 @@ mod tests {
             Err(DecodeError::NotFound)
         ));
         assert_eq!(cache.length(r"c:\NONE\x.wav"), Some(Length::Missing));
-        let broken = std::env::current_exe().unwrap();
-        let broken = broken.to_string_lossy();
+        let path =
+            std::env::temp_dir().join(format!("soundwheel-broken-{}.wav", std::process::id()));
+        std::fs::write(&path, b"not a sound").unwrap();
+        let broken = path.to_string_lossy();
         assert!(cache.get(&broken).is_err());
         assert_eq!(cache.length(&broken), Some(Length::Unreadable));
+        let _ = std::fs::remove_file(&path);
         cache.forget(r"C:\none\x.wav");
         assert_eq!(cache.length(r"C:\none\x.wav"), None);
+    }
+
+    #[test]
+    fn a_file_that_is_back_is_read_again() {
+        let path = std::env::temp_dir().join(format!("soundwheel-back-{}.wav", std::process::id()));
+        let _ = std::fs::remove_file(&path);
+        let name = path.to_string_lossy().into_owned();
+        let (send, changes) = std::sync::mpsc::channel();
+        let cache = SoundCache::new(move || send.send(()).unwrap_or_default());
+        let next = || {
+            changes
+                .recv_timeout(std::time::Duration::from_secs(5))
+                .unwrap()
+        };
+        cache.enqueue(&name, false);
+        next();
+        assert_eq!(cache.length(&name), Some(Length::Missing));
+        std::fs::write(&path, b"not a sound").unwrap();
+        cache.enqueue(&name, false);
+        next();
+        assert_eq!(cache.length(&name), Some(Length::Unreadable));
+        let _ = std::fs::remove_file(&path);
     }
 }

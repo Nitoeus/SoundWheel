@@ -34,7 +34,7 @@ impl DeviceList {
 }
 
 impl Engine {
-    pub fn device_list(&self) -> DeviceList {
+    pub fn device_list(&self) -> Arc<DeviceList> {
         self.devices.lock().clone()
     }
 
@@ -53,7 +53,7 @@ impl Engine {
                 microphones,
                 default_microphone: default_id(Flow::Input),
             };
-            *engine.devices.lock() = list;
+            *engine.devices.lock() = Arc::new(list);
             engine
                 .board
                 .set_mic_module_installed(!mic_module::installed_on().is_empty());

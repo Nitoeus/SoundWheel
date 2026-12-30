@@ -1,8 +1,8 @@
 //! Connects the library with the player: loading, variants, random and hold-to-play.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::*};
+use std::sync::atomic::{AtomicBool, Ordering::*};
 use std::thread;
 
 use parking_lot::Mutex;
@@ -12,6 +12,7 @@ use soundwheel_core::shared::SharedSettings;
 
 use crate::SoundData;
 use crate::cache::SoundCache;
+use crate::loading::Loading;
 use crate::mic::{MicFeed, VoiceCleanup, is_studio_running};
 use crate::player::Player;
 use crate::voice::PlayOptions;
@@ -39,8 +40,7 @@ struct Memory {
     last_random: Option<String>,
     /// Sound id → file played last.
     last_variant: HashMap<String, String>,
-    /// Sounds whose hold-to-play key is down.
-    held: HashSet<String>,
+    loading: Loading,
 }
 
 pub struct Soundboard {
@@ -50,10 +50,6 @@ pub struct Soundboard {
     on_event: OnEvent,
     memory: Mutex<Memory>,
     mic_module: AtomicBool,
-    /// Number of the newest play request.
-    requests: AtomicU64,
-    /// Requests up to this number were cancelled by "stop all".
-    cancelled: AtomicU64,
 }
 
 impl Soundboard {
@@ -71,8 +67,6 @@ impl Soundboard {
             on_event,
             memory: Mutex::default(),
             mic_module: AtomicBool::new(false),
-            requests: AtomicU64::new(0),
-            cancelled: AtomicU64::new(0),
         };
         board.apply_settings();
         Arc::new(board)
@@ -105,31 +99,26 @@ impl Soundboard {
         self.apply_settings();
     }
 
-    pub fn play(self: &Arc<Self>, sound: &Sound) {
-        self.start(sound, false);
-    }
-
-    /// Plays while the sound's key is held; [`stop_held`](Self::stop_held) ends it.
-    pub fn play_held(self: &Arc<Self>, sound: &Sound) {
-        self.memory.lock().held.insert(sound.id.clone());
-        self.start(sound, true);
-    }
-
-    pub fn stop_held(&self, sound_id: &str) {
-        self.memory.lock().held.remove(sound_id);
+    /// Stops a sound, also one whose file is still being read. Returns false when there was
+    /// nothing to stop.
+    pub fn stop(&self, sound_id: &str) -> bool {
+        let was_loading = self.memory.lock().loading.cancel(sound_id);
+        let was_playing = self.player.is_playing(sound_id);
         self.player.stop(sound_id);
+        was_loading || was_playing
     }
 
-    pub fn toggle(self: &Arc<Self>, sound: &Sound) {
-        if self.player.is_playing(&sound.id) {
-            self.player.stop(&sound.id);
-        } else {
+    /// Returns true when the sound was started and false when it was stopped.
+    pub fn toggle(self: &Arc<Self>, sound: &Sound) -> bool {
+        let starts = !self.stop(&sound.id);
+        if starts {
             self.play(sound);
         }
+        starts
     }
 
     pub fn stop_all(&self) {
-        self.cancelled.store(self.requests.load(Acquire), Release);
+        self.memory.lock().loading.cancel_all();
         self.player.stop_all();
     }
 
@@ -163,20 +152,31 @@ impl Soundboard {
         picked
     }
 
-    fn start(self: &Arc<Self>, sound: &Sound, held: bool) {
-        let request = self.requests.fetch_add(1, AcqRel) + 1;
+    pub fn play(self: &Arc<Self>, sound: &Sound) {
         let file = self.pick_file(sound);
         if let Some(data) = self.cache.loaded(&file) {
+            self.memory.lock().loading.skip(&sound.id);
             self.start_loaded(sound, &file, &data);
             return;
         }
+        let request = self.memory.lock().loading.begin(&sound.id);
         let (board, sound) = (self.clone(), sound.clone());
-        let load = move || match board.cache.get(&file) {
-            Ok(data) if board.is_still_wanted(&sound.id, request, held) => {
-                board.start_loaded(&sound, &file, &data);
+        let load = move || {
+            let result = board.cache.get(&file);
+            let overlap = board.settings.get().overlap;
+            // Meanwhile the user may have stopped it or started something newer.
+            let wanted = board
+                .memory
+                .lock()
+                .loading
+                .finish(&sound.id, request, overlap);
+            match result {
+                Ok(data) if wanted => board.start_loaded(&sound, &file, &data),
+                Err(_) if wanted => {
+                    (board.on_event)(SoundEvent::PlayFailed { name: sound.name });
+                }
+                _ => {}
             }
-            Ok(_) => {}
-            Err(_) => (board.on_event)(SoundEvent::PlayFailed { name: sound.name }),
         };
         if let Err(e) = thread::Builder::new()
             .name("sound start".into())
@@ -184,13 +184,6 @@ impl Soundboard {
         {
             log::error!("A sound could not be loaded: {e}");
         }
-    }
-
-    /// While a file was loading the user may have stopped it or started something newer.
-    fn is_still_wanted(&self, sound_id: &str, request: u64, held: bool) -> bool {
-        let replaced = !self.settings.get().overlap && self.requests.load(Acquire) != request;
-        let released = held && !self.memory.lock().held.contains(sound_id);
-        !replaced && !released && self.cancelled.load(Acquire) < request
     }
 
     fn start_loaded(&self, sound: &Sound, file: &str, data: &Arc<SoundData>) {

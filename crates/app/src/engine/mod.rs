@@ -23,11 +23,11 @@ use parking_lot::Mutex;
 use soundwheel_audio::mic::MicFeed;
 use soundwheel_audio::{ClipConfig, ClipRecorder, ComGuard, SoundEvent, Soundboard};
 use soundwheel_core::i18n;
-use soundwheel_core::model::{AppSettings, Language, Theme};
+use soundwheel_core::model::{AppSettings, Language, Theme, set_layout_names};
 use soundwheel_core::shared::SharedSettings;
 use soundwheel_core::store::SettingsStore;
 use soundwheel_platform::hidden_start::HiddenStart;
-use soundwheel_platform::input::{Hooks, InputEvent};
+use soundwheel_platform::input::{Hooks, InputEvent, layout_key_name};
 use soundwheel_platform::locale;
 use soundwheel_platform::overlay::{OsdRequest, Overlay, WheelResult};
 use soundwheel_platform::tray::Tray;
@@ -54,7 +54,7 @@ pub struct Engine {
     pub settings: SharedHandle,
     pub board: Arc<Soundboard>,
     pub notices: Notices,
-    pub(crate) devices: Mutex<DeviceList>,
+    pub(crate) devices: Mutex<Arc<DeviceList>>,
     pub(crate) update: Mutex<UpdateState>,
     store: SettingsStore,
     clips: ClipRecorder,
@@ -75,6 +75,7 @@ impl Engine {
     pub fn start(store: SettingsStore) -> Arc<Self> {
         // New settings get a list with a name in the language of Windows.
         i18n::set_turkish(locale::system_is_turkish());
+        set_layout_names(layout_key_name);
         let first = store.load();
         apply_language(&first);
         let settings = Arc::new(SharedSettings::new(first.clone()));

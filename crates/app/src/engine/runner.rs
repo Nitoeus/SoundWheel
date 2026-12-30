@@ -78,7 +78,9 @@ impl Runner {
     /// How long to sleep when nothing happens.
     fn next_tick(&self) -> Duration {
         let playing = !self.engine.board.player.now_playing().is_empty();
-        if playing || self.wheel_open || self.ptt.is_holding() {
+        // Asked last: a failure is noted before the sounds end.
+        let failed = self.engine.board.player.has_failed();
+        if playing || failed || self.wheel_open || self.ptt.is_holding() {
             return ACTIVE_TICK;
         }
         let next = self
@@ -218,19 +220,19 @@ impl Runner {
         };
         match (sound.hold_to_play, pressed) {
             (true, true) => {
-                self.engine.board.play_held(sound);
+                self.engine.board.play(sound);
                 self.engine.osd_for_sound(sound);
             }
-            (true, false) => self.engine.board.stop_held(id),
+            (true, false) => {
+                self.engine.board.stop(id);
+            }
             (false, true) => self.toggle(sound),
             (false, false) => {}
         }
     }
 
     fn toggle(&self, sound: &Sound) {
-        let starts = !self.engine.board.player.is_playing(&sound.id);
-        self.engine.board.toggle(sound);
-        if starts {
+        if self.engine.board.toggle(sound) {
             self.engine.osd_for_sound(sound);
         }
     }

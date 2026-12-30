@@ -181,10 +181,12 @@ impl Voice {
         self.read_requests();
         for frame in out.as_chunks_mut::<2>().0 {
             if self.position >= self.end as f64 {
-                if !self.looped {
+                if !self.looped || self.end == self.start {
                     return false;
                 }
-                self.position -= (self.end - self.start) as f64;
+                // Very short sounds can be passed more than once in a single step.
+                let (start, span) = (self.start as f64, (self.end - self.start) as f64);
+                self.position = start + (self.position - start) % span;
             }
             let Some(fade) = self.next_fade() else {
                 return false;
@@ -339,6 +341,14 @@ mod tests {
         assert_eq!(played(&out), SOFT_STOP_FADE);
         assert!(out.windows(2).take(SOFT_STOP_FADE).all(|w| w[1] <= w[0]));
         assert!(playback.is_finished());
+    }
+
+    #[test]
+    fn a_single_frame_loops_at_any_speed() {
+        let (_, mut voice) = play(1, |o| (o.looped, o.speed) = (true, 2.0));
+        let mut block = vec![0.0; 100];
+        assert!(voice.mix_into(&mut block));
+        assert!(block.iter().all(|s| *s == 0.5));
     }
 
     #[test]

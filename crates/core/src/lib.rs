@@ -11,6 +11,7 @@ pub mod model;
 pub mod pack;
 pub mod shared;
 pub mod store;
+pub mod text;
 pub mod version;
 pub mod wheel;
 

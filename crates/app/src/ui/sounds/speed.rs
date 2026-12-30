@@ -52,14 +52,18 @@ impl App {
                         ui.label(RichText::new(format!("{:.2}x", sound.speed)).color(p.accent));
                     });
                 });
-                let percent = (sound.speed * 100.0).round() as i32;
-                if let Some(v) = slider(ui, percent, 50..=200, 5, 230.0, t("speed_title")) {
-                    self.edit_sound(&sound.id, |s| s.speed = v as f32 / 100.0);
-                }
+                self.speed_slider(ui, sound, 230.0);
                 if button(ui, Kind::Normal, Some(icons::REFRESH), t("reset_speed")).clicked() {
                     self.edit_sound(&sound.id, |s| s.speed = 1.0);
                     ui.close();
                 }
             });
+    }
+
+    pub(super) fn speed_slider(&self, ui: &mut Ui, sound: &Sound, width: f32) {
+        let percent = (sound.speed * 100.0).round() as i32;
+        if let Some(v) = slider(ui, percent, 50..=200, 5, width, t("speed_title")) {
+            self.edit_sound(&sound.id, |s| s.speed = v as f32 / 100.0);
+        }
     }
 }

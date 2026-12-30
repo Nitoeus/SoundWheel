@@ -158,7 +158,7 @@ impl TrimDialog {
             return done;
         };
         let total = loaded.data.duration_ms();
-        let progress = view.progress(&self.preview);
+        let progress = view.playing(&self.preview).map(|p| p.progress);
         let size = vec2(ui.available_width(), WAVE_HEIGHT);
         let (rect, response) = ui.allocate_exact_size(size, Sense::click_and_drag());
         drag(&mut self.range, &mut self.dragged, rect, &response);

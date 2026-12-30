@@ -168,9 +168,16 @@ fn stopping_cancels_sounds_that_still_load() {
     sleep(Duration::from_millis(50));
     assert!(board.player.now_playing().is_empty());
 
-    board.play_held(&slow);
+    // A second press while it loads stops it.
+    let other = sound(&dir, "other", 60);
+    assert!(board.toggle(&other) && !board.toggle(&other));
+    eventually("loaded", || board.cache.loaded(&other.path).is_some());
+    sleep(Duration::from_millis(50));
+    assert!(board.player.now_playing().is_empty());
+
+    board.play(&slow);
     eventually("held sound plays", || board.player.is_playing("slow"));
-    board.stop_held("slow");
+    assert!(board.stop("slow"));
     eventually("released", || board.player.now_playing().is_empty());
 
     board.play(&Sound {

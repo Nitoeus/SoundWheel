@@ -1,5 +1,6 @@
 //! Changes to the lists and their sounds.
 
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -82,15 +83,15 @@ fn move_board(s: &mut AppSettings, id: &str, index: usize) {
     s.boards.insert(target.min(s.boards.len()), board);
 }
 
-/// Removes the sounds whose file no longer exists and returns them with their positions.
-fn take_missing(board: &mut Board) -> Vec<(usize, Sound)> {
-    let (missing, kept) = std::mem::take(&mut board.sounds)
+/// Removes the sounds with one of these files and returns them with their positions.
+fn take_files(board: &mut Board, files: &HashSet<String>) -> Vec<(usize, Sound)> {
+    let (taken, kept) = std::mem::take(&mut board.sounds)
         .into_iter()
         .enumerate()
-        .partition(|(_, x)| !Path::new(&x.path).exists());
+        .partition(|(_, x)| files.contains(&x.path));
     let kept: Vec<(usize, Sound)> = kept;
     board.sounds = kept.into_iter().map(|(_, x)| x).collect();
-    missing
+    taken
 }
 
 /// Undoes a removal.
@@ -211,10 +212,9 @@ impl Engine {
             Some((index, board))
         });
         if let Some((index, board)) = removed {
-            board
-                .sounds
-                .iter()
-                .for_each(|x| self.board.player.stop(&x.id));
+            for sound in &board.sounds {
+                self.board.stop(&sound.id);
+            }
             let text = tf("notice_list_deleted", &[("name", &board.name)]);
             let board = Box::new(board);
             self.notices
@@ -234,7 +234,7 @@ impl Engine {
 
     /// Removes a sound from its list; the notice can bring it back. The file stays.
     pub fn remove_sound(&self, id: &str) {
-        self.board.player.stop(id);
+        self.board.stop(id);
         if let Some((board_id, index, sound)) = self.edit(|s| take_sound(s, id)) {
             let text = tf("notice_sound_removed", &[("name", &sound.name)]);
             let sounds = vec![(index, sound)];
@@ -435,19 +435,36 @@ impl Engine {
     }
 
     /// Removes sounds whose file no longer exists; the notice can bring them back.
-    pub fn remove_missing(&self, board_id: &str) {
-        let sounds = self.edit(|s| s.board_mut(board_id).map(take_missing).unwrap_or_default());
-        let text = tf("notice_missing_removed", &[("count", &sounds.len())]);
-        if sounds.is_empty() {
-            self.notices.info(text);
-            return;
-        }
-        for (_, sound) in &sounds {
-            self.board.player.stop(&sound.id);
-        }
-        let board_id = board_id.to_owned();
-        self.notices
-            .with_action(text, NoticeAction::RestoreSounds { board_id, sounds });
+    pub fn remove_missing(self: &Arc<Self>, board_id: String) {
+        self.background("remove missing", move |engine| {
+            let settings = engine.settings.get();
+            let Some(board) = settings.board(&board_id) else {
+                return;
+            };
+            // Drives that sleep or are gone answer late, so nothing may wait for this.
+            let missing: HashSet<String> = board
+                .sounds
+                .iter()
+                .filter(|x| !Path::new(&x.path).exists())
+                .map(|x| x.path.clone())
+                .collect();
+            let sounds = engine.edit(|s| {
+                s.board_mut(&board_id)
+                    .map(|b| take_files(b, &missing))
+                    .unwrap_or_default()
+            });
+            let text = tf("notice_missing_removed", &[("count", &sounds.len())]);
+            if sounds.is_empty() {
+                engine.notices.info(text);
+                return;
+            }
+            for (_, sound) in &sounds {
+                engine.board.stop(&sound.id);
+            }
+            engine
+                .notices
+                .with_action(text, NoticeAction::RestoreSounds { board_id, sounds });
+        });
     }
 
     // ---- Packs ------------------------------------------------------------------------------
@@ -616,8 +633,9 @@ mod tests {
     #[test]
     fn removed_missing_sounds_return_to_their_places() {
         let mut s = settings();
-        s.sound_mut("2").unwrap().path = text(&std::env::current_exe().unwrap());
-        let sounds = take_missing(s.board_mut("A").unwrap());
+        s.sound_mut("2").unwrap().path = "kept.wav".into();
+        let missing = HashSet::from([String::new()]);
+        let sounds = take_files(s.board_mut("A").unwrap(), &missing);
         assert_eq!(order(&s, "A"), "2");
         let board_id = "A".to_owned();
         restore(&mut s, NoticeAction::RestoreSounds { board_id, sounds });

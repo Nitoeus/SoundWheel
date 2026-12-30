@@ -1,5 +1,7 @@
 use std::sync::OnceLock;
 
+use crate::text::fold;
+
 /// `(emoji, keywords)`. A keyword with a space is a phrase; a single word of four or more
 /// letters also matches longer words that start with it ("kediler", "laughing").
 type Rule = (String, Vec<String>);
@@ -91,24 +93,6 @@ fn tokenize(text: &str) -> Vec<String> {
         .collect();
     words.extend(joined);
     words
-}
-
-/// Lowercases and replaces Turkish letters with their ASCII look-alikes.
-pub(super) fn fold(text: &str) -> String {
-    let lower = text.replace(['I', 'İ'], "i").to_lowercase();
-    lower
-        .chars()
-        .map(|c| match c {
-            'ı' | 'î' => 'i',
-            'ş' => 's',
-            'ğ' => 'g',
-            'ü' | 'û' => 'u',
-            'ö' => 'o',
-            'ç' => 'c',
-            'â' => 'a',
-            _ => c,
-        })
-        .collect()
 }
 
 #[cfg(test)]

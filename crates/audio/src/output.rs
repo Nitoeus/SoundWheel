@@ -63,6 +63,11 @@ impl Output {
         }
     }
 
+    /// True until [`take_failure`](Self::take_failure) was called.
+    pub fn has_failed(&self) -> bool {
+        self.shared.failed.load(Acquire)
+    }
+
     /// True once after the device could not be opened.
     pub fn take_failure(&self) -> bool {
         self.shared.failed.swap(false, AcqRel)
@@ -101,8 +106,9 @@ fn run(shared: &Shared) {
         retries += 1;
         if retries > MAX_RETRIES {
             retries = 0;
-            shared.mixer.clear();
+            // First the failure: whoever sees that nothing plays anymore must also find it.
             shared.failed.store(true, Release);
+            shared.mixer.clear();
         }
         thread::sleep(Duration::from_millis(150));
     }

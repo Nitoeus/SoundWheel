@@ -5,6 +5,7 @@ mod cache;
 mod clip;
 mod com;
 mod decode;
+mod loading;
 mod mixer;
 mod output;
 mod player;

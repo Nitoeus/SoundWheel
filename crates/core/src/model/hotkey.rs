@@ -1,4 +1,5 @@
 use std::fmt;
+use std::sync::OnceLock;
 
 use serde::{Deserialize, Serialize};
 
@@ -41,8 +42,22 @@ impl fmt::Display for HotkeyBinding {
     }
 }
 
+/// Finds what is printed on a key in the keyboard layout in use.
+type LayoutNames = fn(i32) -> Option<String>;
+
+static LAYOUT_NAMES: OnceLock<LayoutNames> = OnceLock::new();
+
+/// Lets the platform name the keys that differ between keyboard layouts (Ğ, Ü, Ş …).
+pub fn set_layout_names(names: LayoutNames) {
+    let _ = LAYOUT_NAMES.set(names);
+}
+
 /// Display name of a virtual-key code.
 pub fn key_name(vk: i32) -> String {
+    let differs_between_layouts = matches!(vk, 0xBA..=0xC0 | 0xDB..=0xE2);
+    if differs_between_layouts && let Some(name) = LAYOUT_NAMES.get().and_then(|names| names(vk)) {
+        return name;
+    }
     let name = match vk {
         0x04 => t("key_mouse_middle"),
         0x05 => t("key_mouse_4"),
@@ -61,10 +76,10 @@ pub fn key_name(vk: i32) -> String {
         0x22 => "Page Down",
         0x23 => "End",
         0x24 => "Home",
-        0x25 => "Left",
-        0x26 => "Up",
-        0x27 => "Right",
-        0x28 => "Down",
+        0x25 => "←",
+        0x26 => "↑",
+        0x27 => "→",
+        0x28 => "↓",
         0x2C => "Print Screen",
         0x2D => "Insert",
         0x2E => "Delete",
@@ -84,11 +99,24 @@ pub fn key_name(vk: i32) -> String {
         0xA3 => "Right Ctrl",
         0xA4 => "Left Alt",
         0xA5 => "Right Alt",
+        0xAD => t("key_volume_mute"),
+        0xAE => t("key_volume_down"),
+        0xAF => t("key_volume_up"),
+        0xB0 => t("key_media_next"),
+        0xB1 => t("key_media_previous"),
+        0xB2 => t("key_media_stop"),
+        0xB3 => t("key_media_play"),
+        0xBA => ";",
         0xBB => "=",
         0xBC => ",",
         0xBD => "-",
         0xBE => ".",
+        0xBF => "/",
         0xC0 => "`",
+        0xDB => "[",
+        0xDC | 0xE2 => "\\",
+        0xDD => "]",
+        0xDE => "'",
         0x30..=0x39 | 0x41..=0x5A => return char::from(vk as u8).to_string(),
         0x60..=0x69 => return format!("Num {}", vk - 0x60),
         0x70..=0x87 => return format!("F{}", vk - 0x6F),
